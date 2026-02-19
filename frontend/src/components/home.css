@@ -1,0 +1,132 @@
+/* FULL SCREEN LANDING PAGE */
+.home-screen {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  color: white;
+  text-align: center;
+}
+
+/* -------------------------------------- */
+/*       PULSING GLOW BEHIND TITLE        */
+/* -------------------------------------- */
+.title-glow {
+  position: absolute;
+  top: 40%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(185,70,255,0.4), transparent 70%);
+  filter: blur(70px);
+  animation: pulseGlow 4s infinite ease-in-out;
+  z-index: -1;
+}
+
+@keyframes pulseGlow {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.7; }
+}
+
+/* -------------------------------------- */
+/*           FLOATING NEON LINES          */
+/* -------------------------------------- */
+.neon-line {
+  position: absolute;
+  width: 250px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c084fc, transparent);
+  opacity: 0.6;
+  animation: moveNeon 8s linear infinite;
+}
+
+.line1 { top: 20%; left: -200px; animation-duration: 6s; }
+.line2 { top: 60%; left: -300px; animation-duration: 8s; }
+.line3 { top: 85%; left: -250px; animation-duration: 10s; }
+
+@keyframes moveNeon {
+  0% { transform: translateX(-20vw); }
+  100% { transform: translateX(120vw); }
+}
+
+/* -------------------------------------- */
+/*     FLOATING PURPLE GRADIENT CLOUDS    */
+/* -------------------------------------- */
+.cloud {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(130,60,255,0.35), transparent 70%);
+  filter: blur(80px);
+  animation: floatClouds 12s infinite ease-in-out;
+  z-index: -2;
+}
+
+.cloud1 { top: 10%; right: -200px; }
+.cloud2 { bottom: -150px; left: -100px; animation-duration: 16s; }
+
+@keyframes floatClouds {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-40px) scale(1.1); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+/* -------------------------------------- */
+/*     MOUSE-FOLLOW SPOTLIGHT EFFECT      */
+/* -------------------------------------- */
+.spotlight {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 70%);
+  pointer-events: none;
+  border-radius: 50%;
+  transition: transform 0.15s linear;
+  z-index: -1;
+}
+
+body.onHome:hover .spotlight {
+  transform: translate(var(--mouse-x), var(--mouse-y));
+}
+
+/* -------------------------------------- */
+/*          TEXT + BUTTON STYLE           */
+/* -------------------------------------- */
+.home-title {
+  font-size: 3.3rem;
+  text-shadow: 0 0 20px #b47bff;
+  animation: fadeUp 1.2s ease-out;
+}
+
+.home-subtitle {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  animation: fadeUp 1.4s ease-out;
+}
+
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(25px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.home-btn {
+  margin-top: 30px;
+  padding: 15px 40px;
+  border: none;
+  font-size: 1.2rem;
+  color: white;
+  background: linear-gradient(90deg, #a855f7, #7c3aed);
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #a96cff;
+  transition: 0.3s ease;
+}
+
+.home-btn:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 35px #c084fc;
+}

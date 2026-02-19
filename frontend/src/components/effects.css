@@ -1,0 +1,214 @@
+/* src/components/effects.css */
+
+/* ---------- global helpers ---------- */
+.bg-root {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* ---------- waves (SVG) ---------- */
+.waves {
+  position: absolute;
+  bottom: -70px;
+  left: 0;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  filter: blur(12px) saturate(120%);
+  opacity: 0.8;
+  transform: translateZ(0);
+}
+
+.wave {
+  transform-origin: center;
+  animation: waveAnim 12s linear infinite;
+  opacity: 0.95;
+}
+
+.wave1 {
+  animation-duration: 10s;
+  transform: translateY(0);
+  mix-blend-mode: screen;
+}
+
+.wave2 {
+  animation-duration: 18s;
+  transform: translateY(0);
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+
+@keyframes waveAnim {
+  0% { transform: translateX(0) translateY(0) scale(1); }
+  50% { transform: translateX(-2%) translateY(-6px) scale(1.02); }
+  100% { transform: translateX(0) translateY(0) scale(1); }
+}
+
+/* ---------- floating circles ---------- */
+.floating-circles {
+  position: absolute;
+  left: 4%;
+  top: 10%;
+  width: 720px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(28px);
+  opacity: 0.35;
+  animation: floaty 6s ease-in-out infinite;
+}
+
+.c1 { width: 180px; height: 180px; left: -40px; top: -10px; background: linear-gradient(120deg,#7c3aed,#a855f7); animation-duration: 7s; }
+.c2 { width: 250px; height: 250px; left: 140px; top: 40px; background: linear-gradient(120deg,#06b6d4,#3b82f6); animation-duration: 9s; }
+.c3 { width: 120px; height: 120px; left: 370px; top: -30px; background: linear-gradient(120deg,#f97316,#fb7185); animation-duration: 8s; }
+.c4 { width: 100px; height: 100px; left: 540px; top: 60px; background: linear-gradient(120deg,#34d399,#10b981); animation-duration: 10s; }
+
+@keyframes floaty {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); }
+  50% { transform: translateY(-18px) translateX(8px) rotate(6deg); }
+  100% { transform: translateY(0) translateX(0) rotate(0deg); }
+}
+
+/* ---------- particles canvas ---------- */
+.bg-particles {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+}
+
+/* ---------- Glass card animated gradient border ---------- */
+.glass-card {
+  /* if you already have glass-card, these rules enhance it */
+  position: relative;
+  overflow: visible;
+  border-radius: 16px;
+  padding: 34px;
+  margin-left: 100px; /* adjust to place card where you want */
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  box-shadow: 0 8px 40px rgba(2,6,23,0.6), 0 0 60px rgba(160,80,255,0.06);
+}
+
+/* animated gradient border - pseudo element */
+.glass-card:before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: 18px;
+  padding: 2px;
+  background: linear-gradient(90deg, rgba(168,85,247,0.6), rgba(59,130,246,0.45), rgba(52,211,153,0.4));
+  filter: blur(18px);
+  opacity: 0.65;
+  transform: translateZ(0);
+  animation: borderShift 6s linear infinite;
+}
+
+@keyframes borderShift {
+  0% { transform: rotate(0deg) scale(1) translateY(0); }
+  50% { transform: rotate(3deg) scale(1.02) translateY(-2px); }
+  100% { transform: rotate(0deg) scale(1) translateY(0); }
+}
+
+/* ---------- Neumorphic Inputs & Buttons ---------- */
+.input, .gradient-btn {
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.input {
+  padding: 12px 14px;
+  border: none;
+  background: linear-gradient(180deg, rgba(12,12,16,0.6), rgba(28,28,36,0.6));
+  color: #eee;
+  box-shadow:
+    6px 6px 18px rgba(0,0,0,0.55),
+    -6px -6px 18px rgba(255,255,255,0.02),
+    inset 1px 1px 0 rgba(255,255,255,0.02);
+}
+
+body.light .input {
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(245,245,245,0.95));
+  color: #222;
+  box-shadow:
+    6px 6px 18px rgba(0,0,0,0.06),
+    -6px -6px 18px rgba(255,255,255,0.9);
+}
+
+/* gradient animated button + slight tilt on hover */
+.gradient-btn {
+  border: none;
+  color: white;
+  padding: 12px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(90deg,#8a2be2,#a855f7 50%, #06b6d4);
+  box-shadow: 0 8px 24px rgba(168,85,247,0.16);
+}
+
+.gradient-btn:hover {
+  transform: translateY(-4px) rotateX(6deg);
+  box-shadow: 0 14px 40px rgba(168,85,247,0.22);
+}
+
+/* smaller buttons (deposit/withdraw) */
+.small-btn {
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.small-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* ---------- tilt card on hover (nice micro-interaction) ---------- */
+.tilt-wrap {
+  perspective: 1200px;
+}
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.32s cubic-bezier(.2,.9,.2,1);
+}
+.tilt-card:hover {
+  transform: rotateX(4deg) rotateY(-6deg) translateY(-8px);
+}
+
+/* ---------- wavy decorative underline for headings ---------- */
+.h1-wavy {
+  display: inline-block;
+  position: relative;
+}
+.h1-wavy:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 8px;
+  background: radial-gradient(circle at 20% 40%, rgba(255,255,255,0.08), transparent 20%),
+              linear-gradient(90deg,#7c3aed55,#3b82f655);
+  border-radius: 999px;
+  filter: blur(6px);
+  transform: translateZ(0);
+}
+
+/* ---------- small helpers ---------- */
+.center-left {
+  margin-left: 6%;
+}
+
+.hidden-mobile { display:block; }
+@media (max-width:720px) {
+  .floating-circles { display:none; }
+  .glass-card { margin-left: 20px; width: 90%; }
+  .center-left { margin-left: 4%; }
+}

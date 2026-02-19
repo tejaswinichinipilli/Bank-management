@@ -1,0 +1,74 @@
+/* Full page animation background */
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  background: radial-gradient(circle at center, #150029, #070014);
+}
+
+/* Neon Rings */
+.ring {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 3px solid #b880ff;
+  border-radius: 50%;
+  opacity: 0.22;
+  filter: drop-shadow(0 0 10px #b880ff);
+  animation: rotateRing 16s linear infinite;
+}
+
+.ring1 { top: 10%; left: 18%; animation-duration: 22s; }
+.ring2 { top: 40%; left: 60%; animation-duration: 18s; }
+.ring3 { top: 70%; left: 30%; animation-duration: 12s; }
+
+@keyframes rotateRing {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.3); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Floating Glow Particles */
+.glow-dot {
+  width: 14px;
+  height: 14px;
+  background: #c78aff;
+  border-radius: 50%;
+  position: absolute;
+  filter: blur(5px);
+  opacity: 0.75;
+  animation: floatDots 10s infinite ease-in-out;
+}
+
+.dot1 { top: 20%; left: 70%; animation-delay: 0s; }
+.dot2 { top: 50%; left: 80%; animation-delay: 2s; }
+.dot3 { top: 75%; left: 55%; animation-delay: 3.5s; }
+
+@keyframes floatDots {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-35px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Pulsing glowing orb */
+.orb {
+  width: 300px;
+  height: 300px;
+  position: absolute;
+  bottom: 20%;
+  right: 12%;
+  background: radial-gradient(circle, #9b5cff, #310060);
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+  animation: orbPulse 12s infinite alternate ease-in-out;
+}
+
+@keyframes orbPulse {
+  0%   { transform: scale(1); opacity: 0.35; }
+  100% { transform: scale(1.3); opacity: 0.65; }
+}

@@ -1,0 +1,171 @@
+/* Make everything fullscreen */
+html, body, #root, .app-container {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Fullscreen Purple Background */
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: -10;
+}
+
+/* Floating Rupee Coins */
+.particles-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -5;
+}
+
+.rupee-coin {
+  position: absolute;
+  color: #ffdd33;
+  font-size: 26px;
+  animation: floatRupee 6s infinite ease-in-out;
+  opacity: 0.9;
+}
+
+/* random positions */
+.rupee-coin:nth-child(odd) { left: 10%; animation-duration: 5s; }
+.rupee-coin:nth-child(even) { left: 70%; animation-duration: 7s; }
+
+@keyframes floatRupee {
+  0% { transform: translateY(120vh) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+
+/* Logout Button */
+.logout-top-btn {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  padding: 12px 22px;
+  background: #ff5252;
+  color: white;
+  border: none;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 50;
+}
+
+/* Theme toggle */
+.theme-toggle-btn {
+  position: fixed;
+  top: 80px;
+  right: 35px;
+  padding: 10px 15px;
+  background: #8a2be2;
+  border-radius: 10px;
+  border: 2px solid white;
+  color: white;
+  cursor: pointer;
+  font-size: 20px;
+  z-index: 50;
+}
+
+/* Logout popup */
+.logout-popup {
+  position: fixed;
+  inset: 0;
+  backdrop-filter: blur(8px);
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+}
+
+.logout-box {
+  background: white;
+  padding: 25px 30px;
+  border-radius: 15px;
+  text-align: center;
+  width: 350px;
+  animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.popup-actions button {
+  margin: 10px;
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+
+.yes-btn { background: #ff4d4d; color: white; }
+.no-btn { background: #6c2be2; color: white; }
+
+/* DARK MODE */
+body.dark {
+  background: #0b001a !important;
+  color: white !important;
+}
+
+/* LIGHT MODE */
+body.light {
+  background: #f5f5f7 !important;
+  color: #1a1a1a !important;
+}
+
+/* HOME PAGE WELCOME TEXT */
+body.light .home-title,
+body.light h1,
+body.light h2,
+body.light h3,
+body.light p {
+  color: #222 !important;
+  text-shadow: none !important;
+}
+
+/* LIGHT MODE FIX FOR BUTTONS */
+body.light button {
+  color: #222 !important;
+}
+
+/* FIX DASHBOARD TEXT IN LIGHT MODE */
+.app-container.light {
+  color: #222;
+}
+
+/* ======================================
+   DARK MODE FIX FOR LOGOUT POPUP
+   ====================================== */
+
+body.dark .logout-box {
+  background: rgba(30, 0, 60, 0.9) !important;
+  color: white !important;
+  box-shadow: 0 0 20px rgba(150, 80, 255, 0.4) !important;
+  backdrop-filter: blur(14px);
+}
+
+/* Popup container text fixes */
+body.dark .logout-box h3 {
+  color: white !important;
+}
+
+/* Buttons */
+body.dark .logout-box .yes-btn {
+  background: #ff5c5c !important;
+  color: white !important;
+}
+
+body.dark .logout-box .no-btn {
+  background: #9b5cff !important;
+  color: white !important;
+}

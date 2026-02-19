@@ -1,0 +1,372 @@
+/* =========================================================
+   GLOBAL LAYOUT
+   ========================================================= */
+.dashboard-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  color: white;
+  gap: 30px;
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+.sidebar {
+  width: 230px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: 22px;
+  height: 90vh;
+  box-shadow: 0 0 25px rgba(123, 31, 255, 0.3);
+  animation: floatSidebar 6s infinite ease-in-out;
+  transition: 0.4s ease;
+}
+
+.sidebar.closed {
+  width: 80px;
+  padding: 22px 12px;
+}
+
+@keyframes floatSidebar {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 700;
+  text-shadow: 0 0 20px rgba(160, 122, 255, 0.6);
+}
+
+.toggle-btn {
+  background: rgba(255,255,255,0.18);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+}
+
+.side-btn {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+  background: rgba(255, 255, 255, 0.12);
+  transition: 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.side-btn:hover,
+.side-btn.active {
+  background: #9b5cff;
+  box-shadow: 0 0 10px #a775ff;
+  transform: scale(1.04);
+}
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+.content-area {
+  flex-grow: 1;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.title {
+  font-size: 42px;
+  margin-bottom: 25px;
+  text-shadow: 0 0 15px rgba(165, 118, 255, 0.8);
+}
+
+/* =========================================================
+   GLASS BOX
+   ========================================================= */
+.glass-box {
+  background: rgba(255,255,255,0.12);
+  padding: 25px;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 20px rgba(171, 94, 255, 0.25);
+}
+
+/* =========================================================
+   ACCOUNTS TABLE - PERFECT MATCH
+   ========================================================= */
+.accounts-table {
+  margin-top: 20px;
+}
+
+.accounts-table table {
+  width: 100%;
+  border-spacing: 0 18px;
+}
+
+.accounts-table th {
+  padding-bottom: 10px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.accounts-table td {
+  padding: 16px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 14px;
+}
+
+.accounts-table input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+
+.row-animate {
+  animation: rowFade 0.4s ease;
+}
+
+@keyframes rowFade {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Buttons */
+.btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.deposit { background: #27ae60; }
+.withdraw { background: #f1c40f; color: black; }
+.delete { background: #e74c3c; }
+
+/* =========================================================
+   ADD ACCOUNT POPUP
+   ========================================================= */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+}
+
+.popup-box {
+  width: 360px;
+  background: rgba(255,255,255,0.18);
+  padding: 28px;
+  border-radius: 18px;
+  backdrop-filter: blur(16px);
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 20px rgba(150, 80, 255, 0.4);
+}
+
+.popup-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255,255,255,0.15);
+  padding: 6px 10px;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.popup-box input {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: white;
+}
+
+/* =========================================================
+   SUCCESS POPUP — PURPLE
+   ========================================================= */
+.success-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  pointer-events: none;
+}
+
+.purple-success {
+  background: rgba(170,110,255,0.18);
+  border: 2px solid rgba(180,130,255,0.4);
+  padding: 30px 50px;
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 25px rgba(170,110,255,0.5);
+  animation: successPop 0.6s ease;
+}
+
+@keyframes successPop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.purple-check {
+  font-size: 42px;
+  margin-bottom: 10px;
+  color: #f5e6ff;
+  text-shadow: 0 0 12px #c391ff;
+}
+
+.purple-text {
+  color: #f7eaff;
+  text-shadow: 0 0 10px #c391ff;
+}
+
+/* =========================================================
+   DUPLICATE POPUP — WARNING
+   ========================================================= */
+.duplicate-popup {
+  background: rgba(255, 140, 140, 0.18);
+  border: 2px solid rgba(255, 120, 120, 0.45);
+  padding: 30px 50px;
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  text-align: center;
+  animation: warningPop 0.6s ease;
+  box-shadow: 0 0 20px rgba(255, 120, 120, 0.4);
+}
+
+.duplicate-icon {
+  font-size: 42px;
+  margin-bottom: 10px;
+  color: #ffb3b3;
+  text-shadow: 0 0 12px #ff8080;
+}
+
+.duplicate-text {
+  color: #ffdddd;
+  font-size: 19px;
+  text-shadow: 0 0 10px #ff8080;
+}
+
+@keyframes warningPop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+/* =========================================================
+   LIGHT MODE FIXES
+   ========================================================= */
+
+body.light {
+  background: #f5f5f7 !important;
+  color: #222 !important;
+}
+
+/* Glass Boxes */
+body.light .glass-box {
+  background: rgba(0,0,0,0.07) !important;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08) !important;
+  color: #222 !important;
+}
+
+/* Sidebar */
+body.light .sidebar {
+  background: rgba(0,0,0,0.07) !important;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1) !important;
+}
+
+body.light .side-btn {
+  background: rgba(0,0,0,0.09) !important;
+  color: #222 !important;
+}
+
+body.light .side-btn.active,
+body.light .side-btn:hover {
+  background: #9b5cff !important;
+  color: white !important;
+}
+
+/* Table */
+body.light .accounts-table td {
+  background: rgba(0,0,0,0.06) !important;
+  color: #222 !important;
+}
+
+body.light .accounts-table th {
+  color: #333 !important;
+}
+
+/* Inputs */
+body.light input {
+  background: rgba(0,0,0,0.06) !important;
+  color: #222 !important;
+}
+
+/* Add Account Popup */
+body.light .popup-box {
+  background: rgba(0,0,0,0.1) !important;
+  color: #222 !important;
+}
+
+/* Success Popup (keep purple theme) */
+body.light .purple-success,
+body.light .duplicate-popup {
+  color: white !important;
+}
+
+/* Main background fade */
+body.light .content-area {
+  color: #222 !important;
+}
+
+/* Home Page Title */
+body.light .title {
+  color: #333 !important;
+  text-shadow: none !important;
+}
+
+.avatar-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #9b5cff;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  box-shadow: 0 0 15px rgba(180,120,255,0.7);
+}
+
